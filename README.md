@@ -299,6 +299,36 @@ python scripts/eval_policy.py --plot \
 
 You will then see a plot of Ground Truth vs Predicted actions, along with unnormed MSE of the actions. This would give you an indication if the policy is performing well on the dataset.
 
+## 5. Test-Time VLA Adaptation (TT-VLA)
+
+TT-VLA enables on-the-fly policy adaptation during inference using reinforcement learning. Based on [arXiv:2601.06748](https://arxiv.org/abs/2601.06748), it allows GR00T policies to improve performance in new environments without additional fine-tuning.
+
+```python
+from gr00t.tt_vla import TTVLAPolicy, TTVLAConfig
+from gr00t.experiment.data_config import DATA_CONFIG_MAP
+
+data_config = DATA_CONFIG_MAP["fourier_gr1_arms_only"]
+
+policy = TTVLAPolicy(
+    model_path="nvidia/GR00T-N1.5-3B",
+    embodiment_tag="gr1",
+    modality_config=data_config.modality_config(),
+    modality_transform=data_config.transform(),
+    config=TTVLAConfig(adaptation_enabled=True),
+)
+
+# Standard inference
+action = policy.get_action(observations)
+
+# Inference with adaptation
+action = policy.get_action_with_adaptation(observations, reward=reward_signal)
+
+# Reset between episodes
+policy.reset_adaptation()
+```
+
+For details, see [`getting_started/5_tt_vla_adaptation.md`](getting_started/5_tt_vla_adaptation.md) and the [tutorial notebook](getting_started/5_1_tt_vla_tutorial.ipynb).
+
 ## Jetson Deployment
 
 A detailed guide for deploying GR00T N1.5 on Jetson is available in [`deployment_scripts/README.md`](deployment_scripts/README.md).
