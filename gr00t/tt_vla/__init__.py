@@ -23,11 +23,13 @@ from gr00t.tt_vla.config import TTVLAConfig
 from gr00t.tt_vla.optimizer import TTRLOptimizer
 from gr00t.tt_vla.policy_adapter import TTVLAPolicyAdapter
 from gr00t.tt_vla.reward import AbstractRewardModel, DistanceReward, VLMTaskProgressReward
+from gr00t.tt_vla.simulation_adapter import TTVLASimulationClient
 from gr00t.tt_vla.tt_vla_policy import TTVLAPolicy
 
 __all__ = [
     "TTVLAConfig",
     "TTVLAPolicy",
+    "TTVLASimulationClient",
     "TTRLOptimizer",
     "TTVLAPolicyAdapter",
     "AbstractRewardModel",
