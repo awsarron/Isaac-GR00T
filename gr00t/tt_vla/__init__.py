@@ -20,10 +20,12 @@ enabling online adaptation during inference using dense reward signals.
 """
 
 from gr00t.tt_vla.config import TTVLAConfig
+from gr00t.tt_vla.policy_adapter import TTVLAPolicyAdapter
 from gr00t.tt_vla.reward import AbstractRewardModel, DistanceReward, VLMTaskProgressReward
 
 __all__ = [
     "TTVLAConfig",
+    "TTVLAPolicyAdapter",
     "AbstractRewardModel",
     "DistanceReward",
     "VLMTaskProgressReward",
